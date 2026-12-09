@@ -164,10 +164,10 @@ legend{padding:0;font-size:15px;font-weight:700;color:var(--muted);margin-bottom
 .frame img+img{position:absolute;left:7px;top:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:cover;object-position:top}
 
 /* New in 2.0.0 */
-.new{display:grid;gap:28px;margin-top:8px}
+.new{display:grid;gap:28px;margin-top:8px}.new.solo{display:block}
 .new .frame{max-width:300px;margin:0 auto}
 @media(max-width:859px){.new .frame{padding-top:0;border-radius:0 0 34px 34px}.new .clip{overflow:hidden;aspect-ratio:720/800;border-radius:0 0 27px 27px}.new .clip img{margin-top:-111.11%;border-radius:0}}
-@media(min-width:860px){.new{grid-template-columns:300px minmax(0,1fr);gap:60px;align-items:start}.new figure{position:sticky;top:92px}}
+@media(min-width:860px){.new:not(.solo){grid-template-columns:300px minmax(0,1fr);gap:60px;align-items:start}.new figure{position:sticky;top:92px}}
 figure{margin:0}
 figcaption{font-size:14px;line-height:1.45;color:var(--muted);margin-top:12px;text-align:center}
 .nlist{list-style:none;margin:0;padding:0}
