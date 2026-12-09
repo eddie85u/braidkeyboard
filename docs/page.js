@@ -1,10 +1,14 @@
-/* Braid Keyboard download page: the demo keyboards. No libraries, no network.
-   The shapes and timings follow the app's own drawing (two-thumb trails, the knot on lift,
-   and the key-press effects Glitch, Lightning, Pixel and Confetti), re-drawn for canvas. */
+/* Braid Keyboard site. No libraries, no network.
+   1. What every page shares: the language link, scroll reveals, count-ups, growing bars, the features filter.
+   2. The home page's two keyboards: the hero (two thumbs swipe a word over a real screenshot) and the key-press
+      effects strip. Their shapes and timings follow the app's own drawing, re-drawn for canvas.
+   The page is whole without this file: it only opts elements into motion, and not at all with reduced motion. */
 (function () {
   'use strict';
   var d = document, root = d.documentElement;
   var es = root.lang === 'es';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  function each(sel, fn, from) { Array.prototype.forEach.call((from || d).querySelectorAll(sel), fn); }
 
   // The language link remembers the choice, so lang.js never overrides it.
   var langLink = d.querySelector('.langs');
@@ -12,10 +16,96 @@
     try { localStorage.setItem('braid-lang', es ? 'en' : 'es'); } catch (e) {}
   });
 
-  var hero = d.getElementById('hero-kb'), strip = d.getElementById('try-kb');
+  // The screenshots start in the visitor's own mode.
+  var gDark = d.getElementById('g-dark');
+  if (gDark && matchMedia('(prefers-color-scheme: dark)').matches) gDark.checked = true;
+
+  // ---- Scroll reveals, bars and count-ups ----
+  // Only what starts below the first screen is hidden, and only once we know we can show it again.
+  var revealAll = function () {};
+  if (!reduce.matches && 'IntersectionObserver' in window) (function () {
+    var vh = window.innerHeight, waiting = [];
+    function done(el) {
+      el.classList.remove('rv', 'rvb', 'tilt', 'in');
+      el.style.removeProperty('--d');
+      each('.bar', function (b) { b.style.removeProperty('--d'); }, el);
+    }
+    var io = new IntersectionObserver(function (entries) {
+      var now = entries.filter(function (e) { return e.isIntersecting; });
+      now.sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left; });
+      now.forEach(function (e, i) {
+        var el = e.target, wait = Math.min(i, 6) * 70;
+        io.unobserve(el);
+        el.style.setProperty('--d', wait + 'ms');
+        el.classList.add('in');
+        setTimeout(function () { done(el); }, wait + 1900);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    each('.stat,.card,.lead,.bars,.honest,.steps,.try>*,.scroll-x,.cta>*,.nlist li,.new figure,.seg,.lookbox,.tablet>*,.more,.fi,.fgroup h2', function (el) {
+      if (el.getBoundingClientRect().top < vh * 0.94) return;
+      if (el.classList.contains('bars')) {
+        el.classList.add('rvb');
+        each('.bar', function (b, i) { b.style.setProperty('--d', 120 + i * 90 + 'ms'); }, el);
+      }
+      if (el.tagName === 'FIGURE') el.classList.add('tilt');
+      el.classList.add('rv');
+      waiting.push(el);
+      io.observe(el);
+    });
+    revealAll = function () { waiting.forEach(function (el) { io.unobserve(el); done(el); }); waiting = []; };
+
+    // Count-ups: the number is in the HTML; the script only replays the way up to it.
+    function count(el) {
+      var to = parseFloat(el.getAttribute('data-n')), dec = +el.getAttribute('data-d') || 0, unit = el.getAttribute('data-s') || '';
+      var t0 = performance.now(), dur = 1300;
+      (function step(now) {
+        var t = Math.min(1, (now - t0) / dur), e = t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+        el.textContent = (to * e).toFixed(dec) + unit;
+        if (t < 1) requestAnimationFrame(step);
+      })(t0);
+    }
+    var painted = performance.getEntriesByType && performance.getEntriesByType('paint').length > 0;
+    var nio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { nio.unobserve(e.target); count(e.target); } });
+    }, { threshold: 0.6 });
+    each('.num[data-n]', function (el) {
+      // Already on screen and already painted: leave it, a number that drops to zero and climbs again reads as a glitch.
+      if (painted && el.getBoundingClientRect().top < vh) return;
+      nio.observe(el);
+    });
+  })();
+
+  // ---- The features pages: filter the list as you type ----
+  var fq = d.getElementById('fq');
+  if (fq) (function () {
+    var tools = d.getElementById('ftools'), line = d.getElementById('fcount'), groups = [];
+    function norm(s) { s = s.toLowerCase(); return s.normalize ? s.normalize('NFD').replace(/[̀-ͯ]/g, '') : s; }  // "funcion" finds "función"
+    each('.fgroup', function (g) {
+      var items = [];
+      each('.fi', function (el) { items.push({ el: el, text: norm(el.textContent) }); }, g);
+      groups.push({ el: g, name: norm(g.querySelector('h2').textContent), items: items });
+    });
+    var total = groups.reduce(function (n, g) { return n + g.items.length; }, 0);
+    tools.hidden = false;
+    fq.addEventListener('input', function () {
+      var words = norm(fq.value).split(/\s+/).filter(Boolean), shown = 0;
+      revealAll();
+      groups.forEach(function (g) {
+        var any = false;
+        g.items.forEach(function (it) {
+          var hay = it.text + ' ' + g.name, ok = words.every(function (w) { return hay.indexOf(w) >= 0; });
+          it.el.hidden = !ok;
+          if (ok) { any = true; shown++; }
+        });
+        g.el.hidden = !any;
+      });
+      line.textContent = !shown ? line.getAttribute('data-none') : shown === total ? line.getAttribute('data-all') : line.getAttribute('data-some').replace('{k}', shown);
+    });
+  })();
+
+  var hero = d.querySelector('#hero-kb .kb'), strip = d.getElementById('try-kb');
   if (!hero || !strip) return;
 
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
   var TAU = Math.PI * 2;
 
   // Easing and the stable pseudo-random the effects share.
@@ -38,9 +128,13 @@
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + cl(a).toFixed(3) + ')'; }
   var WHITE = [255, 255, 255], BLACK = [0, 0, 0], RED = [255, 45, 85], CYAN = [0, 229, 255];
 
-  // One demo keyboard: its canvas, where its keys are, and its theme colors.
-  function Board(el) {
+  // One keyboard: its canvas, where its keys are, and its theme colors.
+  // The strip's keys are elements; the hero's are in a screenshot, so their places come from data-rows on it:
+  // "letters@x of the first key's centre,y of the row's centre,distance to the next key" per row, data-key "width,height"
+  // of a key, and data-bar "left,top,width,height" of the three words in the bar, all as fractions of the picture.
+  function Board(el, shot) {
     this.el = el;
+    this.shot = shot;
     this.canvas = el.querySelector('canvas');
     this.ctx = this.canvas.getContext('2d');
     this.keys = {};
@@ -48,22 +142,31 @@
   }
   Board.prototype.measure = function () {
     var box = this.el.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-    this.w = box.width; this.h = box.height;
-    var keys = this.keys = {}, list = this.el.querySelectorAll('.k');
-    for (var i = 0; i < list.length; i++) {
-      var r = list[i].getBoundingClientRect();
-      var k = { el: list[i], l: r.left - box.left, t: r.top - box.top, r: r.right - box.left, b: r.bottom - box.top };
-      k.x = (k.l + k.r) / 2; k.y = (k.t + k.b) / 2;
-      var name = list[i].textContent.trim();
-      if (name.length === 1) keys[name] = k;
+    var w = this.w = box.width, h = this.h = box.height, keys = this.keys = {}, i;
+    if (this.shot) {
+      var size = this.el.getAttribute('data-key').split(','), kw = size[0] * w, kh = size[1] * h;
+      this.el.getAttribute('data-rows').split(';').forEach(function (row) {
+        var p = row.split('@'), at = p[1].split(',');
+        for (i = 0; i < p[0].length; i++) {
+          var x = (+at[0] + i * at[2]) * w, y = at[1] * h;
+          keys[p[0][i]] = { x: x, y: y, l: x - kw / 2, r: x + kw / 2, t: y - kh / 2, b: y + kh / 2 };
+        }
+      });
+      var bar = this.el.getAttribute('data-bar').split(',');
+      this.barX = (+bar[0] + bar[2] / 2) * w; this.barY = (+bar[1] + bar[3] / 2) * h; this.rowsTop = (+bar[1] + +bar[3]) * h + 3;
+    } else {
+      var list = this.el.querySelectorAll('.k');
+      for (i = 0; i < list.length; i++) {
+        var r = list[i].getBoundingClientRect();
+        var k = { el: list[i], l: r.left - box.left, t: r.top - box.top, r: r.right - box.left, b: r.bottom - box.top };
+        k.x = (k.l + k.r) / 2; k.y = (k.t + k.b) / 2;
+        var name = list[i].textContent.trim();
+        if (name.length === 1) keys[name] = k;
+      }
     }
-    var rows = this.el.querySelector('.krows').getBoundingClientRect();
-    this.rowsTop = rows.top - box.top;
-    var bar = this.el.querySelector('.kbar');
-    if (bar) { var b = bar.getBoundingClientRect(); this.barX = b.left - box.left + b.width / 2; this.barY = b.top - box.top + b.height / 2; }
     this.colors();
-    this.canvas.width = Math.round(box.width * dpr);
-    this.canvas.height = Math.round(box.height * dpr);
+    this.canvas.width = Math.round(w * dpr);
+    this.canvas.height = Math.round(h * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   Board.prototype.colors = function () {
@@ -207,9 +310,12 @@
   }
   var DRAW = { glitch: drawGlitch, zap: drawZap, pixel: drawPixel, confetti: drawConfetti };
 
-  // ---- The hero: two thumbs glide a word at the same time ----
+  // ---- The hero: two thumbs swipe a word at the same time, and it lands in the middle of the bar ----
   var WORDS = es ? ['dos', 'pulgares', 'una', 'palabra'] : ['two', 'thumbs', 'one', 'word'];
-  var STEP = 230, LEAD = 200, LIFT = 140, KNOT = 360, REST = 450, HOLD = 1300;  // ms; the knot's 360 is the app's
+  // The other choice on each side of the bar, as the app shows after a swipe.
+  var SIDES = es ? [['los', 'doy'], ['pulgar', 'lugares'], ['un', 'uno'], ['palabras', 'palabrita']]
+                 : [['too', 'tow'], ['thumb', 'tombs'], ['on', 'once'], ['work', 'world']];
+  var STEP = 230, LEAD = 200, LIFT = 140, KNOT = 360, REST = 620, HOLD = 1500;  // ms; the knot's 360 is the app's
   var plan = [], loopLen = 0, clock = 0, stage = '', glowA = 0;
 
   function bez(a, c, b, s) { var m = 1 - s; return m * m * a + 2 * m * s * c + s * s * b; }
@@ -277,20 +383,21 @@
     board.clear();
     while (i < plan.length - 1 && tt >= plan[i].end) i++;
     var p = plan[i], after = tt - p.lift, keyH = board.keys.q.b - board.keys.q.t;
-    var sub = after < 0 ? 0 : after < 320 ? 1 : 2, st = i + ':' + sub;
+    // The field has the word as the thumbs lift. The bar empties when a thumb comes down, and the new word lands
+    // in its middle, with a choice on each side, as the knot rises into it.
+    var typedN = i + (after >= 0 ? 1 : 0), shown = after >= 260 ? i : tt < p.start + LEAD - 60 ? i - 1 : -1, st = typedN + ':' + shown;
     if (st !== stage) {
       stage = st;
-      var done = WORDS.slice(0, i + (sub ? 1 : 0)).join(' ');
-      board.field.textContent = done;
-      board.word.textContent = sub ? p.word : '';
-      board.bar.classList.toggle('lit', sub === 1);
+      board.field.textContent = WORDS.slice(0, typedN).join(' ');
+      if (shown >= 0) { board.word.textContent = WORDS[shown]; board.left.textContent = SIDES[shown][0]; board.right.textContent = SIDES[shown][1]; }
+      board.bar.classList.toggle('on', shown >= 0);
     }
     var downs = 0, pull = after > 0 ? i2(seg(after, 0, 120)) : 0;
     // Each key lights for a moment as a thumb reaches it.
     if (after < 0) p.thumbs.forEach(function (th) {
       for (var j = 0; j < th.w.length; j++) {
         var a = 1 - Math.abs(tt - th.w[j].t) / 170, k = th.w[j].k;
-        if (a > 0) fillRR(g, k.l, k.t, k.r, k.b, keyH * 0.14, rgba(th.side === 'L' ? c.L : c.R, 0.3 * a));
+        if (a > 0) fillRR(g, k.l, k.t, k.r, k.b, keyH * 0.16, rgba(th.side === 'L' ? c.L : c.R, 0.34 * a));
       }
     });
     if (after < 120) p.thumbs.forEach(function (th) {
@@ -309,8 +416,8 @@
       g.strokeStyle = gr; g.stroke();
       if (tt <= th.up && after <= 0) {  // the thumb is down: a halo and a ring under it
         downs++;
-        glow(g, pt.x, pt.y, keyH * 0.75, col, 0.3);
-        g.strokeStyle = rgba(col, 0.6); g.lineWidth = Math.max(1.5, keyH * 0.04);
+        glow(g, pt.x, pt.y, keyH * 0.8, col, 0.34);
+        g.strokeStyle = rgba(col2, 0.75); g.lineWidth = Math.max(1.5, keyH * 0.045);
         g.beginPath(); g.arc(pt.x, pt.y, keyH * 0.42, 0, TAU); g.stroke();
       }
     });
@@ -340,10 +447,13 @@
   }
 
   // ---- Running it: one frame loop, only while something moves and is on screen ----
-  var heroB = new Board(hero), stripB = new Board(strip);
-  heroB.field = d.getElementById('hero-text'); heroB.word = d.getElementById('hero-word'); heroB.bar = hero.querySelector('.kbar');
+  var heroB = new Board(hero, true), stripB = new Board(strip, false);
+  heroB.field = d.getElementById('hero-text'); heroB.bar = hero.querySelector('.hbar');
+  heroB.word = d.getElementById('hero-word'); heroB.left = d.getElementById('hero-l'); heroB.right = d.getElementById('hero-r');
   var typed = d.getElementById('try-text'), toggle = d.getElementById('hero-toggle');
   var heroSeen = false, paused = false, raf = 0, last = 0;
+  ['left', 'top', 'width', 'height'].forEach(function (side, i) { heroB.bar.style[side] = hero.getAttribute('data-bar').split(',')[i] * 100 + '%'; });
+  hero.classList.add('live');
 
   function heroRuns() { return heroSeen && !paused && !reduce.matches && !d.hidden; }
   function frame(now) {
@@ -363,9 +473,13 @@
     if (!raf && (heroRuns() || live.length)) { last = performance.now(); raf = requestAnimationFrame(frame); }
   }
   // With reduced motion there is no loop: one still frame, both thumbs mid-word.
+  // The first word is in the bar, the second is being swiped.
   function still() {
     stage = '';
     drawHero(heroB, reduce.matches ? plan[1].lift - 1 : clock);
+    if (!reduce.matches) return;
+    heroB.word.textContent = WORDS[0]; heroB.left.textContent = SIDES[0][0]; heroB.right.textContent = SIDES[0][1];
+    heroB.bar.classList.add('on');
   }
   function layout() {
     heroB.measure(); stripB.measure(); buildPlan(heroB);
@@ -410,7 +524,7 @@
     var btn = ev.target.closest('button.k');
     if (btn && ev.detail === 0) press(btn, null);
   });
-  d.querySelectorAll('input[name=theme]').forEach(function (r) {
-    r.addEventListener('change', function () { heroB.colors(); stripB.colors(); if (!heroRuns()) still(); });
+  each('input[name=theme]', function (r) {
+    r.addEventListener('change', function () { stripB.colors(); });
   });
 })();

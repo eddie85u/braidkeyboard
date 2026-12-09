@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://eddie85u.github.io/braidkeyboard/og-braid-keyboard.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Braid Keyboard: two thumbs gliding on the keyboard at once">
+<meta property="og:image:alt" content="Braid Keyboard: two thumbs swiping on the keyboard at once">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="es_LA">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,15 +31,16 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="page.css">
-<script src="lang.js"></script><script src="page.js" defer></script>
+<link rel="preload" href="img/app/kb-swipe-dark-kb.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="page.css?v=200">
+<script src="lang.js"></script><script src="page.js?v=200" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://eddie85u.github.io/braidkeyboard/#organization","name":"Braid Keyboard","url":"https://eddie85u.github.io/braidkeyboard/","logo":"https://eddie85u.github.io/braidkeyboard/icon-512.png","description":"Braid Keyboard is a free swipe keyboard for Android that reads two thumbs at once, in English and Spanish, with Portuguese, French, German and Italian in a beta language pack.","founder":{"@type":"Person","name":"Eddie Bello"},"sameAs":["https://github.com/eddie85u/braidkeyboard"]},
 {"@type":"WebSite","@id":"https://eddie85u.github.io/braidkeyboard/#website","name":"Braid Keyboard","alternateName":"Braid","url":"https://eddie85u.github.io/braidkeyboard/","publisher":{"@id":"https://eddie85u.github.io/braidkeyboard/#organization"},"inLanguage":["en","es"]},
-{"@type":"WebPage","@id":"https://eddie85u.github.io/braidkeyboard/#webpage","url":"https://eddie85u.github.io/braidkeyboard/","name":"Two-thumb swipe keyboard for Android | Braid Keyboard","description":"A free swipe keyboard for Android that reads two thumbs at once, as Keymonk and Nintype did. English and Spanish together, and more in a language pack (beta). Private: no internet permission.","isPartOf":{"@id":"https://eddie85u.github.io/braidkeyboard/#website"},"about":{"@id":"https://eddie85u.github.io/braidkeyboard/#app"},"inLanguage":"en"},
-{"@type":"MobileApplication","@id":"https://eddie85u.github.io/braidkeyboard/#app","name":"Braid Keyboard","url":"https://eddie85u.github.io/braidkeyboard/","description":"A swipe keyboard for Android that reads two thumbs at once. Swipe with one thumb or two, tap, or mix them in one word, in English and Spanish without switching. A beta language pack adds Portuguese (Brazil), French, German and Italian. It has no internet permission.","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","inLanguage":["en","es","pt-BR","fr","de","it"],"fileSize":"5.3 MB","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/eddie85u/braidkeyboard/releases/latest/download/braid.apk","image":"https://eddie85u.github.io/braidkeyboard/og-braid-keyboard.jpg","author":{"@id":"https://eddie85u.github.io/braidkeyboard/#organization"}},
-{"@type":"FAQPage","@id":"https://eddie85u.github.io/braidkeyboard/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is Braid Keyboard private?","acceptedAnswer":{"@type":"Answer","text":"Yes. It has no internet permission, so it cannot send what you type anywhere. No account, no ads and no cloud copy. The words it learns stay on your phone."}},{"@type":"Question","name":"Can I type in English and Spanish without switching?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both languages work at once in one keyboard, for swipes and taps, with no language button to touch."}},{"@type":"Question","name":"Can I type in other languages?","acceptedAnswer":{"@type":"Answer","text":"Yes. English and Spanish are built in. A free, beta language pack adds Portuguese (Brazil), French, German and Italian. A keyboard mixes up to two languages. It needs Braid 1.20.0 or newer."}},{"@type":"Question","name":"Do I have to swipe with two thumbs?","acceptedAnswer":{"@type":"Answer","text":"No. Swipe with one thumb, with both at once, tap, or mix them in the same word."}},{"@type":"Question","name":"Is Braid Keyboard free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, with no ads and no paid version."}},{"@type":"Question","name":"Is it on the Play Store or on iPhone?","acceptedAnswer":{"@type":"Answer","text":"No. Braid Keyboard is for Android only, and you install it from this page: download braid.apk and follow the install steps."}},{"@type":"Question","name":"How does it compare with Gboard?","acceptedAnswer":{"@type":"Answer","text":"On 740 computer-generated one-thumb swipes, Braid was right on the first guess 98% of the time against 95% on neat swipes, and 93% against 91% on sloppy ones: on par or slightly ahead, not a clear win. Braid is 5.3 MB against 84.5 MB and has no internet permission."}},{"@type":"Question","name":"Is Braid Keyboard related to Keymonk or Nintype?","acceptedAnswer":{"@type":"Answer","text":"No. It is a new keyboard for the same two-thumb way of typing, built on FlorisBoard. It has no tie to Keymonk, Nintype (Keyboard 69) or their makers."}},{"@type":"Question","name":"Is Braid Keyboard open source?","acceptedAnswer":{"@type":"Answer","text":"No. It is built on FlorisBoard, which is open source (Apache 2.0), but Braid Keyboard's own code is not published."}}]}
+{"@type":"WebPage","@id":"https://eddie85u.github.io/braidkeyboard/#webpage","url":"https://eddie85u.github.io/braidkeyboard/","name":"Two-thumb swipe keyboard for Android | Braid Keyboard","description":"A free swipe keyboard for Android that reads two thumbs at once, as Keymonk and Nintype did. English and Spanish together, and more in a language pack (beta). Private: no internet permission.","isPartOf":{"@id":"https://eddie85u.github.io/braidkeyboard/#website"},"about":{"@id":"https://eddie85u.github.io/braidkeyboard/#app"},"inLanguage":"en","dateModified":"2026-12-09"},
+{"@type":"MobileApplication","@id":"https://eddie85u.github.io/braidkeyboard/#app","name":"Braid Keyboard","url":"https://eddie85u.github.io/braidkeyboard/","description":"A swipe keyboard for Android that reads two thumbs at once. Swipe with one thumb or two, tap, or mix them in one word, in English and Spanish without switching. A beta language pack adds Portuguese (Brazil), French, German and Italian. It has no internet permission.","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","inLanguage":["en","es","pt-BR","fr","de","it"],"fileSize":"5.4 MB","softwareVersion":"2.0.0","releaseNotes":"https://github.com/eddie85u/braidkeyboard/releases/tag/v2.0.0","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/eddie85u/braidkeyboard/releases/latest/download/braid.apk","image":"https://eddie85u.github.io/braidkeyboard/og-braid-keyboard.jpg","author":{"@id":"https://eddie85u.github.io/braidkeyboard/#organization"}},
+{"@type":"FAQPage","@id":"https://eddie85u.github.io/braidkeyboard/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is Braid Keyboard private?","acceptedAnswer":{"@type":"Answer","text":"Yes. It has no internet permission, so it cannot send what you type anywhere. No account, no ads and no cloud copy. The words it learns stay on your phone."}},{"@type":"Question","name":"Can I type in English and Spanish without switching?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both languages work at once in one keyboard, for swipes and taps, with no language button to touch."}},{"@type":"Question","name":"Can I type in other languages?","acceptedAnswer":{"@type":"Answer","text":"Yes. English and Spanish are built in. A free, beta language pack adds Portuguese (Brazil), French, German and Italian. A keyboard mixes up to two languages. It needs Braid 1.20.0 or newer."}},{"@type":"Question","name":"Do I have to swipe with two thumbs?","acceptedAnswer":{"@type":"Answer","text":"No. Swipe with one thumb, with both at once, tap, or mix them in the same word."}},{"@type":"Question","name":"Is Braid Keyboard free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, with no ads and no paid version."}},{"@type":"Question","name":"Is it on the Play Store or on iPhone?","acceptedAnswer":{"@type":"Answer","text":"No. Braid Keyboard is for Android only, and you install it from this page: download braid.apk and follow the install steps."}},{"@type":"Question","name":"Does Braid Keyboard work on tablets?","acceptedAnswer":{"@type":"Answer","text":"Yes. On a tablet the keys keep a comfortable size and the split keyboard starts on, so each thumb has its own half. So far it has been tested at tablet sizes on the Android emulator, not on a real tablet, so feedback from real tablets is welcome."}},{"@type":"Question","name":"How does it compare with Gboard?","acceptedAnswer":{"@type":"Answer","text":"On 740 computer-generated one-thumb swipes, Braid was right on the first guess 98% of the time against 95% on neat swipes, and 93% against 91% on sloppy ones: on par or slightly ahead, not a clear win. Braid is 5.4 MB against 84.5 MB and has no internet permission."}},{"@type":"Question","name":"Is Braid Keyboard related to Keymonk or Nintype?","acceptedAnswer":{"@type":"Answer","text":"No. It is a new keyboard for the same two-thumb way of typing, built on FlorisBoard. It has no tie to Keymonk, Nintype (Keyboard 69) or their makers."}},{"@type":"Question","name":"Is Braid Keyboard open source?","acceptedAnswer":{"@type":"Answer","text":"No. It is built on FlorisBoard, which is open source (Apache 2.0), but Braid Keyboard's own code is not published."}}]}
 ]}
 </script>
 </head>
@@ -48,40 +49,111 @@
 <div class="wrap">
   <header class="top">
     <div class="wm"><img src="mark.svg" alt="" width="34" height="34"><span><b>Braid</b> Keyboard</span></div>
-    <div class="right"><a class="langs" href="es/" lang="es" hreflang="es">Español</a><a class="btn sm" href="https://github.com/eddie85u/braidkeyboard/releases/latest/download/braid.apk">Download</a></div>
+    <div class="right"><a class="navl" href="features/">Features</a><a class="langs" href="es/" lang="es" hreflang="es">Español</a><a class="btn sm" href="https://github.com/eddie85u/braidkeyboard/releases/latest/download/braid.apk">Download</a></div>
   </header>
   <main id="main">
   <div class="hero">
     <section>
+      <a class="eyebrow" href="#new"><b>New</b>Version 2.0.0: a new look, and more<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <h1>The last keyboard you'll <span class="b">ever use</span></h1>
       <p>Swipe with both thumbs at once, with one, tap, or mix them in the same word, in English and Spanish without switching, and in four more with a language pack. It learns your words and keeps them on your phone: Braid has no internet permission.</p>
-      <a class="btn" href="https://github.com/eddie85u/braidkeyboard/releases/latest/download/braid.apk">Download for Android</a>
-      <div class="small">Free. Open this page on your Android phone. <a href="https://github.com/eddie85u/braidkeyboard/releases/latest">All versions</a></div>
+      <a class="btn" href="https://github.com/eddie85u/braidkeyboard/releases/latest/download/braid.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Android</a>
+      <div class="small">Free. Version 2.0.0, 5.4 MB. Open this page on your Android phone. <a href="https://github.com/eddie85u/braidkeyboard/releases/latest">All versions</a></div>
     </section>
     <div>
-      <div class="kbd" id="hero-kb" role="img" aria-label="Braid with two thumbs gliding at once">        <div class="kfield" aria-hidden="true"><span id="hero-text"></span><i class="kcaret"></i></div>
-        <div class="kbar" aria-hidden="true"><span id="hero-word"></span></div>
-        <div class="krows" aria-hidden="true">
-          <div class="kr"><span class="k">q</span><span class="k">w</span><span class="k">e</span><span class="k">r</span><span class="k">t</span><span class="k">y</span><span class="k">u</span><span class="k">i</span><span class="k">o</span><span class="k">p</span></div>
-          <div class="kr"><span class="k">a</span><span class="k">s</span><span class="k">d</span><span class="k">f</span><span class="k">g</span><span class="k">h</span><span class="k">j</span><span class="k">k</span><span class="k">l</span><span class="k">ñ</span></div>
-          <div class="kr"><span class="k m"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 9h-5v7H9v-7H4z"/></svg></span><span class="k">z</span><span class="k">x</span><span class="k">c</span><span class="k">v</span><span class="k">b</span><span class="k">n</span><span class="k">m</span><span class="k m"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H9l-5 6 5 6h11zM13 10l4 4M17 10l-4 4"/></svg></span></div>
-          <div class="kr"><span class="k m">?123</span><span class="k m1">,</span><span class="k sp">space</span><span class="k m1">.</span><span class="k en"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6v7H6M10 9l-4 4 4 4"/></svg></span></div>
+      <div class="stage" id="hero-kb">
+        <div class="phone">
+          <div class="field" aria-hidden="true"><span id="hero-text"></span><i class="kcaret"></i></div>
+          <div class="kb" data-rows="qwertyuiop@0.0556,0.2661,0.0985;asdfghjkl@0.0986,0.4795,0.0999;zxcvbnm@0.2063,0.694,0.0975" data-key="0.082,0.164" data-bar="0.1153,0,0.6167,0.164">
+            <img src="img/app/kb-swipe-dark-kb.webp" width="720" height="513" alt="Braid keyboard, dark theme, a swiped word in the middle of the bar (keyboard only)" fetchpriority="high">
+            <div class="hbar" aria-hidden="true"><span id="hero-l"></span><b id="hero-word"></b><span id="hero-r"></span></div>
+            <canvas aria-hidden="true"></canvas>
+          </div>
         </div>
-        <canvas aria-hidden="true"></canvas>
       </div>
       <div class="demo-note">
-        <p>Two thumbs, one word. Drawn in this page, slower than real typing.</p>
-        <button class="pill" id="hero-toggle" type="button" data-pause="Pause" data-play="Play" hidden>Pause</button>      </div>
+        <p>Two thumbs, one word. The keyboard is a real screenshot of Braid 2.0.0; the swipe is drawn in this page, slower than real typing.</p>
+        <button class="pill" id="hero-toggle" type="button" data-pause="Pause" data-play="Play" hidden>Pause</button>
+      </div>
     </div>
   </div>
   <section class="block">
     <h2 class="vh">Braid in numbers</h2>
     <div class="stats">
-      <div class="stat"><div class="num">96%</div><p>of real two-thumb swipes right on the first guess, on our tester's own phone.</p></div>
+      <div class="stat"><div class="num" data-n="96" data-s="%">96%</div><p>of real two-thumb swipes right on the first guess, on our tester's own phone.</p></div>
       <div class="stat"><div class="num">1 ms</div><p>to read a swipe (median). The word is there as your thumbs lift.</p></div>
-      <div class="stat"><div class="num">2</div><p>languages built in, together, no switching. Four more in a beta language pack.</p></div>
+      <div class="stat"><div class="num" data-n="5.4" data-d="1" data-s=" MB">5.4 MB</div><p>is the whole app, with English and Spanish built in. Gboard is 84.5 MB.</p></div>
       <div class="stat"><div class="num">0</div><p>bytes sent. No internet permission, so your words can't leave your phone.</p></div>
     </div>
+  </section>
+  <section class="block" id="new">
+    <div class="lead">
+      <h2>New in 2.0.0</h2>
+      <p>Out since 9 December 2026: the app was redrawn, the bar puts your word in the middle, and the keyboard is ready for tablets. <a href="https://github.com/eddie85u/braidkeyboard/releases/tag/v2.0.0">Release notes</a></p>
+    </div>
+    <div class="new">
+      <figure>
+        <div class="frame"><div class="clip"><img src="img/app/unbraid-dark.webp" width="720" height="1600" alt="The Unbraid sentence bar open over a written sentence, with alternative words under each word" loading="lazy" decoding="async"></div></div>
+        <figcaption>Unbraid: the sentence you just wrote, with other choices under each word.</figcaption>
+      </figure>
+      <ul class="nlist">
+        <li><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></div><div><h3>A new look</h3><p>Home, Your Braid and Look &amp; feel were redrawn. You pick your theme, key effects and trails in Look &amp; feel.</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M9 8v8M15 8v8"/></svg></div><div><h3>Your word in the middle</h3><p>After a swipe, your word sits in the middle of the bar with another choice on each side.</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg></div><div><h3>Unbraid</h3><p>A bar to look back over the sentence you just wrote, with other choices under each word. Tap one to swap it in place.</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M7 11l5-5 5 5"/></svg></div><div><h3>? and ! with a quick swipe</h3><p>A quick swipe up from the period types ?, and from the comma !</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M12 9v6"/></svg></div><div><h3>Ready for tablets</h3><p>Keys keep a comfortable size on a big screen, and the split keyboard starts on so each thumb has its own half. In landscape, the bar's words sit between the halves.</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 13V9.5M10 3h4"/></svg></div><div><h3>Typing test with real passages</h3><p>Type a short passage instead of loose words, and see your last runs.</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg></div><div><h3>Lists that continue</h3><p>Return continues a list (-, • or 1.) and ends it on an empty line.</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l4.5-11L12 18M4.8 14h5.4"/><circle cx="17.5" cy="14.5" r="3.5"/><path d="M21 11v7"/></svg></div><div><h3>Shift changes a word's case</h3><p>Tap shift inside a word to change its case: lower, Title, UPPER.</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><div><h3>A Date tool</h3><p>It types today's date or the time.</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></div><div><h3>More Spanish words</h3><p>Verbs with their pronouns, diminutives and chat words.</p></div></li>
+      </ul>
+    </div>
+  </section>
+  <section class="block" id="look">
+    <div class="lead">
+      <h2>A look inside</h2>
+      <p>Real screenshots of Braid 2.0.0, in light and in dark.</p>
+    </div>
+    <fieldset class="lookset">
+      <legend class="vh">Screenshots in light or dark</legend>
+      <input class="vh" type="radio" name="shots" id="g-light" checked>
+      <input class="vh" type="radio" name="shots" id="g-dark">
+      <div class="seg"><label for="g-light">Light</label><label for="g-dark">Dark</label><i></i></div>
+      <div class="lookbox">
+        <div class="shots" tabindex="0" role="group" aria-label="Three screenshots of the app">
+          <figure class="shot"><div class="frame"><img src="img/app/home-light.webp" width="720" height="1600" alt="The Braid Keyboard app home screen in light theme" loading="lazy" decoding="async"><img src="img/app/home-dark.webp" width="720" height="1600" alt="The Braid Keyboard app home screen in dark theme" loading="lazy" decoding="async"></div><figcaption><span>Home</span><span aria-hidden="true">Home</span></figcaption></figure>
+          <figure class="shot"><div class="frame"><img src="img/app/kb-swipe-light.webp" width="720" height="1600" alt="Braid keyboard, light theme, a swiped word in the middle of the bar" loading="lazy" decoding="async"><img src="img/app/themes-dark.webp" width="720" height="1600" alt="The theme picker showing a grid of fifteen keyboard themes in dark mode" loading="lazy" decoding="async"></div><figcaption><span>Keyboard</span><span>Themes</span></figcaption></figure>
+          <figure class="shot"><div class="frame"><img src="img/app/discover-list-light.webp" width="720" height="1600" alt="Discover screen with the Everything Braid does list and the Swiping group open" loading="lazy" decoding="async"><img src="img/app/test-dark.webp" width="720" height="1600" alt="The typing test mid-run with a passage, the words typed so far and a wpm count" loading="lazy" decoding="async"></div><figcaption><span>Everything Braid does</span><span>Typing test</span></figcaption></figure>
+        </div>
+      </div>
+    </fieldset>
+    <div class="tablet">
+      <figure><div class="tframe"><div class="tscreen"><img src="img/app/tablet-land-dark.webp" width="1280" height="800" alt="Braid split keyboard on a tablet in landscape, with swiped word choices stacked in the gap" loading="lazy" decoding="async"></div></div></figure>
+      <div>
+        <h3>On a tablet</h3>
+        <p>Keys keep a comfortable size, the split keyboard starts on so each thumb has its own half, and in landscape the bar's words sit between the halves.</p>
+        <p>So far Braid has been tested at tablet sizes on the Android emulator, not on a real tablet. If you use one, <a href="https://github.com/eddie85u/braidkeyboard/issues">tell us how it goes</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="what">
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c5-2 4-10 8-12M20 18c-5-2-4-10-8-12"/></svg></div><h3>Swipe with both thumbs</h3><p>Each thumb sweeps its half of the word at the same time. Mix taps and swipes in one word: Braid reads it all as one.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M9 8v8M15 8v8"/></svg></div><h3>Your word in the middle</h3><p>After a swipe, your word sits in the middle of the bar with another choice on each side.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg></div><h3>Unbraid: look back and fix</h3><p>A bar to look back over the sentence you just wrote, with other choices under each word. Tap one to swap it in place.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></div><h3>It learns your words</h3><p>Names, slang, your brand: type a new word a few times and it's yours to swipe. It also learns which words you use together.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg></div><h3>English and Spanish at once</h3><p>One keyboard for both. Write "nos vemos at the meeting" without touching a language button. Portuguese, French, German and Italian come in a beta language pack.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H9l-5 6 5 6h11z"/><path d="M13 10l4 4M17 10l-4 4"/></svg></div><h3>Delete, move and select by sliding</h3><p>Slide left from delete and the selection follows your thumb, a letter at a time, then whole words. Lift to erase, one undo to bring it back. Slide on space to move the cursor, and from shift to select.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M7 11l5-5 5 5"/></svg></div><h3>? and ! with a quick swipe</h3><p>A quick swipe up from the period types ?, and from the comma !. Return continues your lists, and shift inside a word changes its case.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M12 9v6"/></svg></div><h3>Split keyboard, ready for tablets</h3><p>The letter rows open in the middle so each thumb has its own half (beta). On tablets it starts on, and keys keep a comfortable size.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6"/></svg></div><h3>Clipboard and saved texts</h3><p>Recent clips and the texts you save in one place, searchable. Hold a clip to pick several and save or delete them together. A code you just copied waits in the bar, one tap away.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18M3 12h9"/></svg></div><h3>Make it yours</h3><p>15 themes, swipe trails, 14 key-press effects like Glitch, Lightning and Pixel, key motion and haptics that feel your swipe.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>Your speed, measured</h3><p>Stats show how fast you type in each style and how much faster swiping is for you. A typing test with real passages keeps your last runs. Achievements, a short summary of your week and a card to share.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Private by design</h3><p>Braid cannot connect to the internet: it has no internet permission. No account, no ads, no cloud copy of what you type. Nothing leaves your phone unless you send a feedback file yourself. Incognito with one tap for anything sensitive.</p></div>
+    </div>
+    <div class="more"><a class="btn alt" href="features/"><span>See all <span class="fcount">59</span> features</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="small">The full list, by group, as the app shows it.</p></div>
   </section>
   <section class="block">
     <div class="lead">
@@ -133,7 +205,7 @@
       <div class="bar"><span>Braid</span><i class="w93"></i><b>93%</b></div>
       <div class="bar one"><span>Gboard</span><i class="w91"></i><b>91%</b></div>
       <h3 class="mt16">App size</h3>
-      <div class="bar"><span>Braid</span><i class="w6"></i><b>5.3 MB</b></div>
+      <div class="bar"><span>Braid</span><i class="w6"></i><b>5.4 MB</b></div>
       <div class="bar one"><span>Gboard</span><i class="w100"></i><b>84.5 MB</b></div>
       <h3 class="mt16">Internet permission</h3>
       <p class="src tight"><b>Braid: none.</b> Gboard: yes.</p>
@@ -155,22 +227,8 @@
       <h2>A keyboard like Keymonk and Nintype, for today's Android</h2>
       <p>Keymonk and Nintype (Keyboard 69 on Android) made swiping with both thumbs at once popular. Neither is on Google Play today. Braid Keyboard is a new keyboard for the same way of typing. It is its own app, built on FlorisBoard, with no tie to Keymonk, Nintype or their makers.</p>
     </div>
-    <div class="scroll-x"><table class="rivals"><thead><tr><th scope="col">Keyboard</th><th scope="col">Two thumbs at once</th><th scope="col">Where it stands</th></tr></thead><tbody><tr class="us"><th scope="row">Braid Keyboard</th><td>Yes: swipes, taps or a mix</td><td>Free from this page. English and Spanish at once, plus four more in a beta pack. No internet permission, 5.3 MB. Not open source.</td></tr><tr><th scope="row">Kinetica</th><td>Yes</td><td>Free and open source (GPL-3.0), on F-Droid. No network permission.</td></tr><tr><th scope="row">Keymonk</th><td>Yes</td><td>Not on Google Play. Last version listed: 2.29, from 2016.</td></tr><tr><th scope="row">Nintype (Keyboard 69)</th><td>Yes</td><td>Not on Google Play. Last Android version listed: 2017.</td></tr><tr><th scope="row">FlorisBoard</th><td>No</td><td>Open source. Swipe typing is off by default; a developer setting turns it on. Braid Keyboard is built on it and adds its own swipe reading.</td></tr><tr><th scope="row">Gboard</th><td>One thumb</td><td>On Google Play. 84.5 MB.</td></tr></tbody></table></div>
+    <div class="scroll-x"><table class="rivals"><thead><tr><th scope="col">Keyboard</th><th scope="col">Two thumbs at once</th><th scope="col">Where it stands</th></tr></thead><tbody><tr class="us"><th scope="row">Braid Keyboard</th><td>Yes: swipes, taps or a mix</td><td>Free from this page. English and Spanish at once, plus four more in a beta pack. No internet permission, 5.4 MB. Not open source.</td></tr><tr><th scope="row">Kinetica</th><td>Yes</td><td>Free and open source (GPL-3.0), on F-Droid. No network permission.</td></tr><tr><th scope="row">Keymonk</th><td>Yes</td><td>Not on Google Play. Last version listed: 2.29, from 2016.</td></tr><tr><th scope="row">Nintype (Keyboard 69)</th><td>Yes</td><td>Not on Google Play. Last Android version listed: 2017.</td></tr><tr><th scope="row">FlorisBoard</th><td>No</td><td>Open source. Swipe typing is off by default; a developer setting turns it on. Braid Keyboard is built on it and adds its own swipe reading.</td></tr><tr><th scope="row">Gboard</th><td>One thumb</td><td>On Google Play. 84.5 MB.</td></tr></tbody></table></div>
     <p class="src">Checked on 15 November 2026 on <a href="https://play.google.com/store/apps">Google Play</a>, the <a href="https://github.com/lurebat/kinetica">Kinetica</a> and <a href="https://github.com/florisboard/florisboard/discussions/2797">FlorisBoard</a> project pages, and the last versions listed on <a href="https://keymonk-free.en.uptodown.com/android/download">Uptodown</a> and <a href="https://apkpure.com/keyboard-69/com.jormy.sixtynine">APKPure</a>. We have not tested the other keyboards side by side.</p>
-  </section>
-  <section class="block">
-    <h2>What it does</h2>
-    <div class="grid">
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c5-2 4-10 8-12M20 18c-5-2-4-10-8-12"/></svg></div><h3>Swipe with both thumbs</h3><p>Each thumb sweeps its half of the word at the same time. Mix taps and swipes in one word: Braid reads it all as one.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></div><h3>It learns your words</h3><p>Names, slang, your brand: type a new word a few times and it's yours to swipe. It also learns which words you use together.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg></div><h3>English and Spanish at once</h3><p>One keyboard for both. Write "nos vemos at the meeting" without touching a language button. Portuguese, French, German and Italian come in a beta language pack.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H9l-5 6 5 6h11z"/><path d="M13 10l4 4M17 10l-4 4"/></svg></div><h3>Delete by sliding</h3><p>Slide left from delete and the selection follows your thumb, a letter at a time. Go far and it runs through whole words. Lift to erase, one undo to bring it back.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></div><h3>Move and select with the space bar</h3><p>Slide on space to move the cursor and slide from shift to select text. No more poking at tiny handles.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6"/></svg></div><h3>Clipboard and saved texts</h3><p>Recent clips and the texts you save in one place, searchable. Hold a clip to pick several and save or delete them together. A code you just copied waits in the bar, one tap away.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18M3 12h9"/></svg></div><h3>Make it yours</h3><p>15 themes, glide trails, 14 key-press effects like Glitch, Lightning and Pixel, key motion and haptics that feel your swipe.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>Your speed, measured</h3><p>Stats show how fast you type in each style and how much faster swiping is for you. Achievements to earn, a short summary of your week, a typing test and a card to share.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Private by design</h3><p>Braid cannot connect to the internet: it has no internet permission. No account, no ads, no cloud copy of what you type. Nothing leaves your phone unless you send a feedback file yourself. Incognito with one tap for anything sensitive.</p></div>
-    </div>
   </section>
   <section class="block" id="languages">
     <div class="steps">
@@ -186,7 +244,10 @@
   <section class="block">
     <div class="honest" id="measure">
       <h2 class="h3">How we measure</h2>
-      <p>96% is 367 of 381 two-thumb swipes our tester made on his own phone in November 2026, counted as the keyboard read them while he typed (so with the words before and the words it had learned); 1 ms is the median time to read a swipe on a phone build. Braid vs Gboard: 740 computer-generated one-thumb swipes (70 and 300 common English words, neat and sloppy, two random seeds) played into both keyboards on an Android emulator, with learning off. Braid's engine was tuned on swipes like these, so read it as on par or slightly ahead, not a clear win; the test with real thumbs is next, and its results go here, win or lose.</p>
+      <p>96% is 367 of 381 two-thumb swipes our tester made on his own phone in November 2026, counted as the keyboard read them while he typed (so with the words before and the words it had learned). 1 ms is the median time to read a swipe on a phone build.</p>
+      <p>Version 2.0.0, on our own set of test swipes on an Android emulator: right on the first guess 98.6% of the time in English and 97.1% in Spanish, and the right word was always in the first three.</p>
+      <p>Braid vs Gboard: 740 computer-generated one-thumb swipes (70 and 300 common English words, neat and sloppy, two random seeds) played into both keyboards on an Android emulator in November 2026, with learning off. Braid's engine was tuned on swipes like these, so read it as on par or slightly ahead, not a clear win; the test with real thumbs is next, and its results go here, win or lose.</p>
+      <p>5.4 MB is the size of the 2.0.0 download, braid.apk (5,401,006 bytes).</p>
     </div>
   </section>
   <section class="block">
@@ -211,8 +272,10 @@
       <p>Yes. It is free, with no ads and no paid version.</p>
       <h3>Is it on the Play Store or on iPhone?</h3>
       <p>No. Braid Keyboard is for Android only, and you install it from this page: download braid.apk and follow the install steps.</p>
+      <h3>Does Braid Keyboard work on tablets?</h3>
+      <p>Yes. On a tablet the keys keep a comfortable size and the split keyboard starts on, so each thumb has its own half. So far it has been tested at tablet sizes on the Android emulator, not on a real tablet, so feedback from real tablets is welcome.</p>
       <h3>How does it compare with Gboard?</h3>
-      <p>On 740 computer-generated one-thumb swipes, Braid was right on the first guess 98% of the time against 95% on neat swipes, and 93% against 91% on sloppy ones: on par or slightly ahead, not a clear win. Braid is 5.3 MB against 84.5 MB and has no internet permission. <a href="#measure">How we measure</a>.</p>
+      <p>On 740 computer-generated one-thumb swipes, Braid was right on the first guess 98% of the time against 95% on neat swipes, and 93% against 91% on sloppy ones: on par or slightly ahead, not a clear win. Braid is 5.4 MB against 84.5 MB and has no internet permission. <a href="#measure">How we measure</a>.</p>
       <h3>Is Braid Keyboard related to Keymonk or Nintype?</h3>
       <p>No. It is a new keyboard for the same two-thumb way of typing, built on FlorisBoard. It has no tie to Keymonk, Nintype (Keyboard 69) or their makers.</p>
       <h3>Is Braid Keyboard open source?</h3>
@@ -226,15 +289,15 @@
       <h3>From Colombia, in pesos (Bre-B)</h3>
       <p>Key: <b class="key">eddie85@gmail.com</b></p>
       <p class="small">In your bank or wallet app, choose Bre-B, enter the key or scan the code. No fee.</p>
-      <img class="qr" src="breb.jpg" alt="Bre-B QR code for the key eddie85@gmail.com" width="220" height="391" loading="lazy">      <p class="small mt">Cards and other currencies are coming soon. Telling a friend who types a lot helps just as much.</p>
+      <img class="qr" src="breb.jpg" alt="Bre-B QR code for the key eddie85@gmail.com" width="220" height="391" loading="lazy" decoding="async">      <p class="small mt">Cards and other currencies are coming soon. Telling a friend who types a lot helps just as much.</p>
     </div>
   </section>
   <div class="cta">
     <h2>Try it on your next message</h2>
-    <a class="btn" href="https://github.com/eddie85u/braidkeyboard/releases/latest/download/braid.apk">Download for Android</a>
+    <a class="btn" href="https://github.com/eddie85u/braidkeyboard/releases/latest/download/braid.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Android</a>
   </div>
   </main>
-  <footer>Found a bug or want something? <a href="https://github.com/eddie85u/braidkeyboard/issues">Tell us here</a>, or use Help &amp; about → Send feedback in the app. Built with love in Colombia, by Eddie Bello (<a href="https://strategyandstack.com/">strategyandstack.com</a> · <a href="https://www.linkedin.com/in/eddiebello/">LinkedIn</a> · <a href="https://www.instagram.com/eddie85u/">Instagram</a>). Built on <a href="https://github.com/florisboard/florisboard">FlorisBoard</a> (Apache 2.0).</footer>
+  <footer>Found a bug or want something? <a href="https://github.com/eddie85u/braidkeyboard/issues">Tell us here</a>, or use Help &amp; about → Send feedback in the app. <a href="features/">All features</a>. Built with love in Colombia, by Eddie Bello (<a href="https://strategyandstack.com/">strategyandstack.com</a> · <a href="https://www.linkedin.com/in/eddiebello/">LinkedIn</a> · <a href="https://www.instagram.com/eddie85u/">Instagram</a>). Built on <a href="https://github.com/florisboard/florisboard">FlorisBoard</a> (Apache 2.0).</footer>
 </div>
 </body>
 </html>
