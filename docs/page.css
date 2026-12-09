@@ -136,24 +136,24 @@ legend{padding:0;font-size:15px;font-weight:700;color:var(--muted);margin-bottom
 @media(hover:hover){.eyebrow:hover svg{transform:translateX(3px)}}
 
 /* The hero: the lower half of a phone on a plum-night stage, with the real keyboard in it. */
-.stage{position:relative;overflow:hidden;border-radius:28px;padding:0 34px 30px;background:radial-gradient(110% 80% at 0% 0%,rgba(200,100,216,.4),transparent 60%),radial-gradient(100% 80% at 100% 100%,rgba(26,143,92,.45),transparent 62%),#140c1a;box-shadow:0 34px 70px -34px rgba(94,36,112,.7),0 0 0 1px var(--line)}
+.stage{position:relative;overflow:hidden;border-radius:28px;padding:0 34px 30px;background:radial-gradient(110% 80% at 0% 0%,rgba(200,100,216,.4),transparent 60%),radial-gradient(100% 80% at 100% 100%,rgba(255,63,158,.3),transparent 62%),#140c1a;box-shadow:0 34px 70px -34px rgba(94,36,112,.7),0 0 0 1px var(--line)}
 @media(max-width:520px){.stage{padding:0 16px 16px;border-radius:24px}}
-.phone{--key:#212b44;--kt:#eef2ff;--acc:#4d8dff;--L:#4d8dff;--L2:#6a5cff;--R:#ffd23f;--R2:#fff2a8;
+.phone{--key:#3d1a55;--kt:#fff4fb;--acc:#ff8a3d;--L:#3ee8e0;--L2:#d0fbff;--R:#ff3f9e;--R2:#ff8a2a;
   container-type:inline-size;position:relative;max-width:420px;margin:0 auto;border:9px solid #05060a;border-top:0;border-radius:0 0 46px 46px;background:#0f1115;box-shadow:0 0 0 1.5px #3b3148,0 24px 50px -18px rgba(0,0,0,.7);user-select:none;-webkit-user-select:none}
 .phone .field{display:flex;align-items:center;height:13.5cqw;margin:0 4cqw;padding:0 5cqw;border-radius:7cqw;box-shadow:inset 0 0 0 1.5px #5d6474;color:#eef1f6;font-size:4.7cqw;white-space:nowrap;overflow:hidden}
 .phone::before{content:"";display:block;height:8cqw}
 .phone .kcaret{height:6cqw;background:#c864d8}
 /* The keyboard is the screenshot; under it, the phone's own strip with its gesture line. */
-.kb{position:relative;margin-top:4.5cqw;background:#0c1020}
+.kb{position:relative;margin-top:4.5cqw;background:#24103f}
 .kb img{display:block;width:100%;height:auto}
-.phone::after{content:"";display:block;height:11cqw;border-radius:0 0 37px 37px;background:linear-gradient(#f4f4f5,#f4f4f5) 50% 62%/27% 1.1cqw no-repeat,#0c1020}
+.phone::after{content:"";display:block;height:11cqw;border-radius:0 0 37px 37px;background:linear-gradient(#f4f4f5,#f4f4f5) 50% 62%/27% 1.1cqw no-repeat,#511548}
 /* The three words of the bar, drawn by the script over the screenshot's own so the swiped word can land in the middle.
    Hidden until the script runs: without it the screenshot shows as it was taken. */
-.hbar{position:absolute;display:none;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;background:#0c1020;font:500 3.9cqw/1 Roboto,Inter,Segoe UI,Arial,sans-serif}
+.hbar{position:absolute;display:none;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;background:linear-gradient(#25103f,#2a1043);font:500 4cqw/1 Roboto,Inter,Segoe UI,Arial,sans-serif}
 .live .hbar{display:grid}
 .hbar span,.hbar b{opacity:0;transition:opacity .12s}
-.hbar span{color:#aab4cf;transform:translateY(24%)}
-.hbar b{color:#4d8dff;font-weight:500;transform:translateY(34%) scale(.86)}
+.hbar span{color:#beafc3;transform:translateY(24%)}
+.hbar b{color:#ff8a3d;font-weight:500;transform:translateY(34%) scale(.86)}
 .hbar.on span,.hbar.on b{opacity:1;transform:none}
 .hbar.on b{transition:opacity .16s,transform .36s var(--ease)}
 .hbar.on span{transition:opacity .3s .12s,transform .42s .12s var(--ease)}
