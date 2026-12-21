@@ -1,6 +1,10 @@
+<img src="docs/icon-192.png" width="72" height="72" alt="Braid Keyboard logo">
+
 # Braid Keyboard
 
-A swipe keyboard for Android that reads two thumbs at once. Glide with one thumb, with both, tap, or mix them, in English and Spanish. Everything stays on your phone: Braid has no internet permission.
+**A swipe keyboard for Android that reads two thumbs at once.** Glide with one thumb, with both, tap, or mix them in one word, in English and Spanish without switching. A free language pack (beta) adds Portuguese, French, German and Italian. Everything stays on your phone: Braid has no internet permission.
+
+[See how it works](https://eddie85u.github.io/braidkeyboard/) · [En español](https://eddie85u.github.io/braidkeyboard/es/)
 
 **[Download the latest version](https://github.com/eddie85u/braidkeyboard/releases/latest)**: open this link on your Android phone and tap `braid.apk`.
 
